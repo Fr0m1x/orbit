@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ORBIT. Интерактивный атлас Солнечной системы</title>
+    <link rel="icon" href="./orbit.svg" />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body id="top">
+    <header>
+      <div class="wrap">
+        <a class="logo" href="#top">ORBIT.</a>
+        <button id="menu" aria-expanded="false" aria-controls="links">
+          Навигация
+        </button>
+        <nav id="links">
+          <a href="#system">Система</a><a href="#planets">Планеты</a
+          ><a href="#compare">Сравнение</a>
+        </nav>
+        <b>01 / 08</b>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="hero">
+        <div>
+          <b>Интерактивный атлас<span> / Солнечная система</span></b>
+          <h1>Всё начинается<br />с орбиты.</h1>
+          <p>
+            Восемь миров. Одна звезда. Исследуй движение, масштабы и характер
+            каждой планеты в интерактивной модели.
+          </p>
+          <div class="actions">
+            <a href="#system">Исследовать систему →</a
+            ><a href="#compare">Сравнить планеты</a>
+          </div>
+        </div>
+        <div class="map" aria-label="Обзор орбит" role="group"></div>
+      </section>
+      <section id="system">
+        <b>01 / Обсерватория</b>
+        <h2>Солнечная система</h2>
+        <p>
+          Выбери планету на карте или в списке. Управляй временем и открывай
+          факты.
+        </p>
+        <div class="station">
+          <div
+            class="map"
+            role="group"
+            aria-label="Выбор планеты на схеме"
+          ></div>
+          <div class="controls">
+            <button id="pause"></button>
+            <label
+              >Скорость <output id="rate"></output
+              ><input
+                type="range"
+                min="1"
+                max="40"
+                value="4"
+                aria-label="Скорость модели"
+            /></label>
+            <span id="clock"></span><button id="reset">↺ Сброс</button>
+          </div>
+          <div id="planets" role="group" aria-label="Планеты от Солнца"></div>
+          <article aria-live="polite" aria-atomic="true"></article>
+        </div>
+        <details>
+          <summary>Как устроена модель · 1× = 5 земных суток в секунду</summary>
+          <p>
+            При скорости k за секунду проходит 5 × k суток. Угол в градусах
+            равен α₀ − 360 × t / T, где t — прошедшие сутки, T — период
+            обращения. Начальные положения условны. Орбиты показаны кругами,
+            расстояния сжаты, радиусы тел увеличены для удобства выбора. Сброс
+            возвращает начальные положения и скорость 1×.
+          </p>
+        </details>
+      </section>
+      <section id="compare">
+        <b>03 / Сравнение</b>
+        <h2>Масштабы планет</h2>
+        <div id="metrics" role="group" aria-label="Показатель сравнения"></div>
+        <p id="caption" aria-live="polite"></p>
+        <div id="chart"></div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <a href="#top">ORBIT. ↑</a>  /  Образовательный атлас  ·  Данные
+      <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/"
+        >NASA Planetary Fact Sheet</a
+      >  · 
+      <a href="https://science.nasa.gov/solar-system/">NASA Solar System</a>
+    </footer>
+  </body>
+</html>
